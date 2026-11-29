@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import type { GetSkillsData } from '#/dataconnect-generated'
 import { Link } from '@tanstack/react-router'
 import { usePostHog } from '@posthog/react'
 import {
@@ -9,30 +9,27 @@ import {
   Copy,
   MessageSquare,
 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+type SkillCardProps = GetSkillsData['skills'][number]
 
 const SkillCard = ({
   id,
-  authorEmail,
-  category,
-  commentCount,
-  createdAt,
-  description,
-  installCommand,
-  upvoteCount,
   title,
-}: SkillRecord) => {
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
-    'idle',
-  )
+  description,
+  tags,
+  createdAt,
+  installCommand,
+  author,
+}: SkillCardProps) => {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle')
   const copyStatusTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const posthog = usePostHog()
   const posthogLogger = posthog?.logger
 
   useEffect(
     () => () => {
-      if (copyStatusTimer.current) {
-        clearTimeout(copyStatusTimer.current)
-      }
+      if (copyStatusTimer.current) clearTimeout(copyStatusTimer.current)
     },
     [],
   )
@@ -42,24 +39,20 @@ const SkillCard = ({
       await navigator.clipboard.writeText(installCommand)
       posthog?.capture('skill_install_command_copied', {
         skill_id: id,
-        skill_category: category,
+        skill_category: tags[0],
       })
       posthogLogger?.info('skill install command copied', {
         skill_id: id,
-        skill_category: category,
+        skill_category: tags[0],
       })
       setCopyStatus('copied')
-      if (copyStatusTimer.current) {
-        clearTimeout(copyStatusTimer.current)
-      }
-      copyStatusTimer.current = setTimeout(() => {
-        setCopyStatus('idle')
-      }, 1500)
+      if (copyStatusTimer.current) clearTimeout(copyStatusTimer.current)
+      copyStatusTimer.current = setTimeout(() => setCopyStatus('idle'), 1500)
     } catch (error) {
       console.error('Failed to copy install command:', error)
       posthogLogger?.warn('skill install command copy failed', {
         skill_id: id,
-        skill_category: category,
+        skill_category: tags[0],
       })
       setCopyStatus('error')
     }
@@ -68,9 +61,10 @@ const SkillCard = ({
   return (
     <article className='skill-card'>
       <Link
-        to='/skills'
+        to='/skills/$id'
+        params={{ id }}
         tabIndex={-1}
-        aria-label={`Browse ${title} in the registry`}
+        aria-label={`View ${title}`}
         className='overlay'
       />
 
@@ -87,9 +81,13 @@ const SkillCard = ({
       <div className='body'>
         <div className='meta'>
           <div className='author'>
-            <img src='/author-avatar.svg' alt='Author avatar' className='avatar' />
+            <img
+              src={author.imageUrl ?? '/logo512.png'}
+              alt={`${author.username} avatar`}
+              className='avatar'
+            />
             <div className='author-copy'>
-              <p>{authorEmail.split('@')[0]}</p>
+              <p>{(author.username ?? author.email).split('@')[0]}</p>
               <p>
                 {new Date(createdAt).toLocaleDateString('en-US', {
                   timeZone: 'UTC',
@@ -97,14 +95,15 @@ const SkillCard = ({
               </p>
             </div>
           </div>
-          <p className='category'>{category}</p>
+          <p className='category'>{tags[0] ?? 'general'}</p>
         </div>
 
         <div className='summary'>
           <Link
-            to='/skills'
+            to='/skills/$id'
+            params={{ id }}
             className='title-link'
-            aria-label={`Browse ${title} in the registry`}
+            aria-label={`View ${title}`}
           >
             <h3>{title}</h3>
           </Link>
@@ -145,35 +144,24 @@ const SkillCard = ({
 
         <div className='footer'>
           <div className='stats'>
-            <button
-              type='button'
-              className='upvote'
-              aria-label='Upvote skill'
-              disabled
-            >
+            <button type='button' className='upvote' aria-label='Upvote skill' disabled>
               <ArrowBigUp size={16} fill='currentColor' />
-              {upvoteCount !== undefined && <span>{upvoteCount}</span>}
             </button>
             <div className='comments'>
               <MessageSquare size={14} />
-              {commentCount !== undefined && <span>{commentCount}</span>}
             </div>
           </div>
           <div className='actions'>
             <Link
-              to='/skills'
+              to='/skills/$id'
+              params={{ id }}
               className='open'
-              title='Browse the registry'
+              title='View skill'
             >
-              <span>Registry</span>
+              <span>View</span>
               <ArrowUpRight size={14} />
             </Link>
-            <button
-              type='button'
-              className='save'
-              aria-label='Saved state'
-              disabled
-            >
+            <button type='button' className='save' aria-label='Save skill' disabled>
               <Bookmark size={16} />
             </button>
           </div>
@@ -183,4 +171,4 @@ const SkillCard = ({
   )
 }
 
-export default SkillCard;
+export default SkillCard

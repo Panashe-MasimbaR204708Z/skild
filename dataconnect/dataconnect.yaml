@@ -1,0 +1,13 @@
+specVersion: "v1"
+serviceId: "skild-f7abd-service"
+location: "europe-west3"
+schemas:
+  - source: "./schema"
+    datasource:
+      postgresql:
+        database: "skild-f7abd-database"
+        cloudSql:
+          instanceId: "skild-f7abd-instance"
+          # schemaValidation: "STRICT"     # STRICT mode makes Postgres schema match Data Connect exactly.
+          # schemaValidation: "COMPATIBLE" # COMPATIBLE mode makes Postgres schema compatible with Data Connect.
+connectorDirs: ["./connectors"]

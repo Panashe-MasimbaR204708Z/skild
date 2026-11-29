@@ -1,0 +1,99 @@
+{
+  "id": "user_3LvgAMaECFUMbd2iUd4BTaCY0eR",
+  "object": "user",
+  "username": null,
+  "first_name": "Panashe",
+  "last_name": "Masimba",
+  "locale": null,
+  "timezone": "Africa/Harare",
+  "image_url": "https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvb2F1dGhfZ29vZ2xlL2ltZ18zTHZnQUg0UE8wUTdOZ0phS29QQUM5YVRLUlYifQ",
+  "has_image": true,
+  "primary_email_address_id": "idn_3Lvg9we7EHFg8lkG1Tsoypxv1Vg",
+  "primary_phone_number_id": null,
+  "primary_web3_wallet_id": null,
+  "password_enabled": false,
+  "two_factor_enabled": false,
+  "totp_enabled": false,
+  "backup_code_enabled": false,
+  "email_addresses": [
+    {
+      "id": "idn_3Lvg9we7EHFg8lkG1Tsoypxv1Vg",
+      "object": "email_address",
+      "email_address": "masimbapanashe@gmail.com",
+      "reserved": false,
+      "verification": {
+        "object": "verification_from_oauth",
+        "status": "verified",
+        "strategy": "from_oauth_google",
+        "attempts": null,
+        "expire_at": null
+      },
+      "linked_to": [
+        {
+          "type": "oauth_google",
+          "id": "idn_3Lvg9wXjTcUhT1KmdHNUTpbq6Jt"
+        }
+      ],
+      "matches_sso_connection": false,
+      "created_at": 1794339807954,
+      "updated_at": 1794339810364
+    }
+  ],
+  "phone_numbers": [],
+  "web3_wallets": [],
+  "passkeys": [],
+  "external_accounts": [
+    {
+      "object": "external_account",
+      "id": "eac_3Lvg9wKF1OoFDSZCwZe2QZPItg2",
+      "provider": "oauth_google",
+      "identification_id": "idn_3Lvg9wXjTcUhT1KmdHNUTpbq6Jt",
+      "provider_user_id": "115280190359393313588",
+      "approved_scopes": "email https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid profile",
+      "email_address": "masimbapanashe@gmail.com",
+      "email_address_verified": true,
+      "first_name": "Panashe",
+      "last_name": "Masimba",
+      "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocLH7TyJrO8nBuEhuDHkyedhla9M1uEtDUXgDpMdnkr50pVx154=s1000-c",
+      "image_url": "https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NMSDdUeUpyTzhuQnVFaHVESGt5ZWRobGE5TTF1RXREVVhnRHBNZG5rcjUwcFZ4MTU0PXMxMDAwLWMiLCJzIjoibW1SZVNzUnl1S01qdmhHVTVycU5ITFBnNWU4dzdHcVMxSndXQzRQVXF6RSJ9",
+      "username": null,
+      "phone_number": null,
+      "public_metadata": {},
+      "label": null,
+      "created_at": 1794339807949,
+      "updated_at": 1794339807949,
+      "verification": {
+        "object": "verification_oauth",
+        "status": "verified",
+        "strategy": "oauth_google",
+        "attempts": null,
+        "expire_at": 1794340393207
+      }
+    }
+  ],
+  "saml_accounts": [],
+  "enterprise_accounts": [],
+  "password_last_updated_at": null,
+  "public_metadata": {},
+  "private_metadata": {},
+  "unsafe_metadata": {},
+  "external_id": null,
+  "last_sign_in_at": 1794339810371,
+  "banned": false,
+  "locked": false,
+  "lockout_expires_in_seconds": null,
+  "verification_attempts_remaining": 10,
+  "created_at": 1794339810346,
+  "updated_at": 1794339810385,
+  "delete_self_enabled": true,
+  "bypass_client_trust": false,
+  "create_organization_enabled": true,
+  "last_active_at": 1794428751642,
+  "mfa_enabled_at": null,
+  "mfa_disabled_at": null,
+  "legal_accepted_at": null,
+  "requires_password_reset": false,
+  "deprovisioned": false,
+  "directories": [],
+  "profile_image_url": "https://images.clerk.dev/oauth_google/img_3LvgAH4PO0Q7NgJaKoPAC9aTKRV"
+}

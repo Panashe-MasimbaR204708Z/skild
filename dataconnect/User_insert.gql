@@ -1,0 +1,5 @@
+# This is a file for you to write an un-named mutation. 
+# Only one un-named mutation is allowed per file.
+mutation {
+  user_insert(data: {clerkid: "user_3LvgAMaECFUMbd2iUd4BTaCY0eR", email: "masimbapanashe@gmail.com", imageUrl: "https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2xoMy5nb29nbGV1c2VyY29udGVudC5jb20vYS9BQ2c4b2NMSDdUeUpyTzhuQnVFaHVESGt5ZWRobGE5TTF1RXREVVhnRHBNZG5rcjUwcFZ4MTU0PXMxMDAwLWMiLCJzIjoibW1SZVNzUnl1S01qdmhHVTVycU5ITFBnNWU4dzdHcVMxSndXQzRQVXF6RSJ9", username: "Panashe"})
+}

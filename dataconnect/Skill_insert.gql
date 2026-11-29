@@ -1,0 +1,7 @@
+# This is a file for you to write an un-named mutation. 
+# Only one un-named mutation is allowed per file.
+mutation {
+  skill_insert(
+    data: {id: "11111111222233334444555555555558", authorId: "user_3LvgAMaECFUMbd2iUd4BTaCY0eR", createdAt: "2026-11-16T19:53:13.012Z", description: "Identify render bottlenecks and optimize performance", installCommand: "npx skill add perfomance-tuner", promptConfig: "You are a proffessional perfomance optimization engineer.", tags: ["ai-agent", "engineering"], title: "Perfomance tuner", usageExample: "Review the code and optimize it"}
+  )
+}

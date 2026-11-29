@@ -1,0 +1,204 @@
+I1117 21:43:10.627884   43668 load.go:31] Reloading schema and connectors...
+I1117 21:43:10.650217   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service 8317] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: 
+E1117 21:43:10.664019   43668 load.go:95] Errors generating SDK: [connector "example"]: invalid Data Connect Connector no query found in connector
+I1117 21:43:10.669063   43668 collector.go:107] schema extensions wrote into "C:\\Users\\user\\Desktop\\skild\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [94538B] main\input.gql [16080B] main\relation.gql [6563B] main\query.gql [2404B] main\mutation.gql [6444B] 
+I1117 21:43:10.669063   43668 load.go:109] Finished reloading
+I1117 21:43:10.670593   43668 dev.go:103] Listening on address (HTTP + gRPC): 127.0.0.1:9399
+I1117 21:43:10.671595   43668 dev.go:103] Listening on address (HTTP + gRPC): [::1]:9399
+I1117 21:46:23.410667   43668 migrate.go:24] Running migration SQL:
+Step 1: CREATE EXTENSION IF NOT EXISTS "uuid-ossp"
+Step 2: CREATE TABLE "public"."user" ("clerkid" text NOT NULL, "email" text NOT NULL, "image_url" text NULL, "username" text NULL, PRIMARY KEY ("clerkid"))
+Step 3: CREATE UNIQUE INDEX "user_clerkid_uidx" ON "public"."user" ("clerkid")
+Step 4: CREATE TABLE "public"."skill" ("id" uuid NOT NULL DEFAULT uuid_generate_v4(), "author_id" text NOT NULL, "created_at" timestamptz NOT NULL, "description" text NOT NULL, "install_command" text NOT NULL, "prompt_config" text NOT NULL, "tags" text[] NOT NULL, "title" text NOT NULL, "usage_example" text NOT NULL, PRIMARY KEY ("id"), CONSTRAINT "skill_author_id_fkey" FOREIGN KEY ("author_id") REFERENCES "public"."user" ("clerkid") ON DELETE CASCADE)
+Step 5: CREATE INDEX "skill_authorId_idx" ON "public"."skill" ("author_id")
+Step 6: CREATE UNIQUE INDEX "skill_id_uidx" ON "public"."skill" ("id")
+I1117 21:46:24.247620   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service f765] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: 
+I1117 21:46:24.264050   43668 configure_emulator.go:21] ConfigureEmulator successed
+Request: service_id: "skild-f7abd-service"
+connection_string: "postgres://127.0.0.1:5433/skild-f7abd-database?sslmode=disable"
+database: "skild-f7abd-database"
+
+Response: 
+E1117 21:56:10.692829   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:56:22.129257   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:56:30.682692   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:56:41.452259   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:56:50.687615   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:00.686724   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:10.718619   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:21.126963   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:30.709389   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:40.779463   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:57:50.714620   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:00.699489   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:10.697913   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:21.077946   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:30.680154   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:40.715841   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:58:50.683231   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:01.319417   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:10.685175   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:20.688984   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:30.755215   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:40.704561   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 21:59:50.718831   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:01.054673   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:11.114945   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:21.573087   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:30.686579   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:40.704256   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:00:50.712733   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:01.408382   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:11.478348   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:20.683193   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:31.209750   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:40.738040   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:01:51.003316   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:00.688766   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:10.705043   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:20.691128   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:30.681915   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:43.123805   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:02:50.685498   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:00.720894   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:10.714268   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:20.723157   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:30.695723   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:40.685500   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:03:50.825037   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:00.685230   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:10.685729   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:20.757768   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:30.688081   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:40.686972   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:04:50.686039   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:00.706129   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:10.688564   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:20.690492   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:32.356937   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:40.766026   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:05:50.697137   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:00.684975   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:10.738109   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:20.953001   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:30.708250   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:40.991363   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:06:50.813224   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:05.615363   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:13.457710   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:20.729942   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:30.789681   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:45.923402   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:07:52.038489   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:01.596615   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:10.726865   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:20.762710   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:35.707973   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:43.578869   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:08:52.136427   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:01.637984   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:12.342800   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:20.769368   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:30.704293   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:40.713592   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:09:50.851061   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:00.687423   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:10.730940   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:20.713987   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:32.485177   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:40.710351   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:10:51.694091   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:04.788584   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:11.079151   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:20.702442   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:34.715402   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:44.124878   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:11:51.096013   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:07.734048   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:11.548148   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:20.741146   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:32.236683   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:40.942670   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:12:51.061700   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:00.690339   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:10.759107   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:21.888353   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:30.694276   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:40.758775   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:13:50.860354   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:01.231804   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:10.715118   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:20.719756   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:30.785578   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:40.719259   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:14:50.917788   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:00.912575   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:11.418309   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:21.263561   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:30.700272   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:40.712073   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:15:50.895791   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:00.727579   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:10.886402   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:21.076051   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:30.696615   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:40.808109   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:16:50.699136   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:00.739009   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:10.686555   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:20.689428   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:30.708351   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:40.731877   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+E1117 22:17:51.116937   43668 watch.go:40] Failed to load config from "C:\\Users\\user\\Desktop\\skild\\dataconnect": could not read connector.yaml at `example\connector.yaml`
+I1117 22:18:03.515043   43668 load.go:31] Reloading schema and connectors...
+W1117 22:18:17.727211   43668 control.go:64] [projects/emulator/locations/emulator/services/skild-f7abd-service e25d] connector "example" has errors: connectors/queries.gql:4:8: Field "or" is not defined by type "Skill_Filter". Did you mean "_or"?
+
+sources: connectors/queries.gql [470B] 
+I1117 22:18:17.728208   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service e25d] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: connectors/queries.gql [470B] 
+E1117 22:18:17.730203   43668 load.go:73] Could not load sources: 
+Errors: connectors/queries.gql:4:8: Field "or" is not defined by type "Skill_Filter". Did you mean "_or"?
+I1117 22:18:17.743168   43668 collector.go:107] schema extensions wrote into "C:\\Users\\user\\Desktop\\skild\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [94538B] main\input.gql [16080B] main\relation.gql [6563B] main\query.gql [2404B] main\mutation.gql [6444B] 
+I1117 22:18:17.743168   43668 load.go:74] Finished reloading
+I1117 22:25:50.680010   43668 load.go:31] Reloading schema and connectors...
+I1117 22:25:50.944731   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service a960] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: connectors/queries.gql [471B] 
+I1117 22:25:50.962854   43668 codegen.go:102] [connector "example" javascriptSdk] Generating sources into "C:\\Users\\user\\Desktop\\skild\\src\\dataconnect-generated"
+I1117 22:25:50.985375   43668 collector.go:107] schema extensions wrote into "C:\\Users\\user\\Desktop\\skild\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [94538B] main\input.gql [16080B] main\relation.gql [6563B] main\query.gql [2404B] main\mutation.gql [6444B] 
+I1117 22:25:51.021902   43668 collector.go:107] connector "example" javascriptSdk wrote into "C:\\Users\\user\\Desktop\\skild\\src\\dataconnect-generated"
+Generated sources: index.d.ts [1661B] esm\index.esm.js [969B] index.cjs.js [1099B] package.json [853B] README.md [8682B] react\package.json [460B] .guides/setup.md [1682B] react\index.d.ts [690B] react\README.md [12918B] .guides/usage.md [1571B] .guides/config.json [236B] esm\package.json [17B] react\esm\package.json [17B] react\index.cjs.js [605B] react\esm\index.esm.js [581B] 
+I1117 22:25:51.060780   43668 installsdk.go:86] Running command: C:\Program Files\nodejs\npm.cmd install file:src\dataconnect-generated
+E1117 22:44:40.591474   43668 installsdk.go:88] Failed to install package: exit status 0xfffff015
+I1117 22:44:40.739004   43668 load.go:109] Finished reloading
+I1117 22:57:10.920719   43668 load.go:31] Reloading schema and connectors...
+W1117 22:57:24.305148   43668 control.go:64] [projects/emulator/locations/emulator/services/skild-f7abd-service d1c0] connector "example" has errors: connectors/queries.gql:26:3: Unexpected Name "Skills"
+
+sources: connectors/queries.gql [886B] 
+I1117 22:57:24.305148   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service d1c0] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: connectors/queries.gql [886B] 
+E1117 22:57:24.307151   43668 load.go:73] Could not load sources: 
+Errors: connectors/queries.gql:26:3: Unexpected Name "Skills"
+I1117 22:57:24.315170   43668 collector.go:107] schema extensions wrote into "C:\\Users\\user\\Desktop\\skild\\dataconnect\\.dataconnect\\schema"
+Generated sources: main\mutation.gql [6444B] main\input.gql [16080B] prelude.gql [94538B] main\relation.gql [6563B] main\query.gql [2404B] 
+I1117 22:57:24.317174   43668 load.go:74] Finished reloading
+I1117 23:04:10.782665   43668 load.go:31] Reloading schema and connectors...
+I1117 23:04:15.427473   43668 control.go:90] [projects/emulator/locations/emulator/services/skild-f7abd-service 479e] UpdateResources(): done
+Main schema: sources: schema/schema.gql [569B] 
+Connector "example": sources: connectors/queries.gql [471B] 
+I1117 23:04:15.470715   43668 codegen.go:102] [connector "example" javascriptSdk] Generating sources into "C:\\Users\\user\\Desktop\\skild\\src\\dataconnect-generated"
+I1117 23:04:15.517373   43668 collector.go:107] schema extensions wrote into "C:\\Users\\user\\Desktop\\skild\\dataconnect\\.dataconnect\\schema"
+Generated sources: prelude.gql [94538B] main\input.gql [16080B] main\relation.gql [6563B] main\query.gql [2404B] main\mutation.gql [6444B] 
+I1117 23:04:15.535567   43668 collector.go:107] connector "example" javascriptSdk wrote into "C:\\Users\\user\\Desktop\\skild\\src\\dataconnect-generated"
+Generated sources: react\esm\package.json [17B] .guides/usage.md [1571B] .guides/config.json [236B] esm\index.esm.js [969B] react\package.json [460B] react\index.cjs.js [605B] .guides/setup.md [1682B] index.cjs.js [1099B] react\esm\index.esm.js [581B] react\README.md [12918B] esm\package.json [17B] package.json [853B] index.d.ts [1661B] README.md [8682B] react\index.d.ts [690B] 
+I1117 23:04:15.546289   43668 installsdk.go:55] Package @dataconnect/generated is already installed. Skipping installation
+I1117 23:04:15.546289   43668 load.go:109] Finished reloading

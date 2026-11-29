@@ -6,7 +6,11 @@
     "module": "ESNext",
     "paths": {
       "#/*": ["./src/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "firebase/app": ["./node_modules/@firebase/app/dist/app.d.ts"],
+      "firebase/data-connect": ["./node_modules/@firebase/data-connect/dist/public.d.ts"],
+      "@firebase/app": ["./node_modules/@firebase/app/dist/app.d.ts"],
+      "@firebase/data-connect": ["./node_modules/@firebase/data-connect/dist/public.d.ts"]
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],

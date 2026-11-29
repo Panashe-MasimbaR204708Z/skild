@@ -8,6 +8,7 @@
     createdAt: string,
     authorClerkId: string,
     authorEmail: string,
+    authorImageUrl?: string | null,
     upvoteCount?: number,
     commentCount?: number,
  }
