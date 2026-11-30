@@ -12,3 +12,7 @@ dist-ssr
 __unconfig*
 todos.json
 .env.local
+
+# Firebase Data Connect
+.firebase
+dataconnect/.dataconnect

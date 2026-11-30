@@ -1,0 +1,27 @@
+#1. User table
+type User @table(key: "clerkid"){
+    clerkid: String! @unique
+    email: String!
+    username: String
+    imageUrl: String
+}
+
+type Skill @table {
+    id: UUID! @default(expr: "uuidV4()") @unique
+
+    #Relationship
+    authorId: String!
+    author: User! @ref(fields: ["authorId"])
+
+    #Skill fields
+    title: String!
+    description: String!
+    tags: [String!]!
+
+    #Technical fields
+    installCommand: String!
+    promptConfig: String!
+    usageExample: String!
+
+    createdAt: Timestamp! @default(expr: "request.time")
+}

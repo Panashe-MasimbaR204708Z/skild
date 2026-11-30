@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as _authSignOutRouteImport } from './routes/__auth/sign-out'
+import { Route as SkillsIdRouteImport } from './routes/skills.$id'
 import { Route as SkillsNewRouteImport } from './routes/skills.new'
 import { Route as _authSignInSplatRouteImport } from './routes/__auth/sign-in.$'
 import { Route as _authSignUpSplatRouteImport } from './routes/__auth/sign-up.$'
@@ -30,6 +31,11 @@ const _authSignOutRoute = _authSignOutRouteImport.update({
   id: '/__auth/sign-out',
   path: '/sign-out',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsIdRoute = SkillsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => SkillsRoute,
 } as any)
 const SkillsNewRoute = SkillsNewRouteImport.update({
   id: '/new',
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/skills': typeof SkillsRouteWithChildren
   '/sign-out': typeof _authSignOutRoute
+  '/skills/$id': typeof SkillsIdRoute
   '/skills/new': typeof SkillsNewRoute
   '/sign-in/$': typeof _authSignInSplatRoute
   '/sign-up/$': typeof _authSignUpSplatRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/skills': typeof SkillsRouteWithChildren
   '/sign-out': typeof _authSignOutRoute
+  '/skills/$id': typeof SkillsIdRoute
   '/skills/new': typeof SkillsNewRoute
   '/sign-in/$': typeof _authSignInSplatRoute
   '/sign-up/$': typeof _authSignUpSplatRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/skills': typeof SkillsRouteWithChildren
   '/__auth/sign-out': typeof _authSignOutRoute
+  '/skills/$id': typeof SkillsIdRoute
   '/skills/new': typeof SkillsNewRoute
   '/__auth/sign-in/$': typeof _authSignInSplatRoute
   '/__auth/sign-up/$': typeof _authSignUpSplatRoute
@@ -75,15 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/skills' | '/sign-out' | '/skills/new' | '/sign-in/$' | '/sign-up/$'
+    | '/'
+    | '/skills'
+    | '/sign-out'
+    | '/skills/$id'
+    | '/skills/new'
+    | '/sign-in/$'
+    | '/sign-up/$'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/skills' | '/sign-out' | '/skills/new' | '/sign-in/$' | '/sign-up/$'
+    | '/'
+    | '/skills'
+    | '/sign-out'
+    | '/skills/$id'
+    | '/skills/new'
+    | '/sign-in/$'
+    | '/sign-up/$'
   id:
     | '__root__'
     | '/'
     | '/skills'
     | '/__auth/sign-out'
+    | '/skills/$id'
     | '/skills/new'
     | '/__auth/sign-in/$'
     | '/__auth/sign-up/$'
@@ -120,6 +142,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authSignOutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/skills/$id': {
+      id: '/skills/$id'
+      path: '/$id'
+      fullPath: '/skills/$id'
+      preLoaderRoute: typeof SkillsIdRouteImport
+      parentRoute: typeof SkillsRoute
+    }
     '/skills/new': {
       id: '/skills/new'
       path: '/new'
@@ -145,10 +174,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface SkillsRouteChildren {
+  SkillsIdRoute: typeof SkillsIdRoute
   SkillsNewRoute: typeof SkillsNewRoute
 }
 
 const SkillsRouteChildren: SkillsRouteChildren = {
+  SkillsIdRoute: SkillsIdRoute,
   SkillsNewRoute: SkillsNewRoute,
 }
 

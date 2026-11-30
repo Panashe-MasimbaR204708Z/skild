@@ -1,0 +1,82 @@
+query GetSkills($searchTerm: String = "", $limit: Int = 10) @auth(level: PUBLIC) {
+  skills(
+    where: {
+      _or: [
+        { title: { contains: $searchTerm } }
+        { description: { contains: $searchTerm } }
+      ]
+    }
+    orderBy: [{ createdAt: DESC }]
+    limit: $limit
+  ) {
+    id
+    title
+    description
+    tags
+    createdAt
+    installCommand
+    author {
+      username
+      clerkid
+      imageUrl
+      email
+    }
+  }
+}
+
+query GetSkillById($id: UUID!) @auth(level: PUBLIC) {
+  skill(id: $id) {
+    id
+    title
+    description
+    tags
+    createdAt
+    installCommand
+    promptConfig
+    usageExample
+    author {
+      username
+      clerkid
+      imageUrl
+      email
+    }
+  }
+}
+
+mutation CreateSkill(
+  $authorId: String!
+  $title: String!
+  $description: String!
+  $tags: [String!]!
+  $installCommand: String!
+  $promptConfig: String!
+  $usageExample: String!
+) @auth(level: USER_ANON) {
+  skill_insert(
+    data: {
+      authorId: $authorId
+      title: $title
+      description: $description
+      tags: $tags
+      installCommand: $installCommand
+      promptConfig: $promptConfig
+      usageExample: $usageExample
+    }
+  )
+}
+
+mutation UpsertUser(
+  $clerkid: String!
+  $email: String!
+  $username: String
+  $imageUrl: String
+) @auth(level: USER_ANON) {
+  user_upsert(
+    data: {
+      clerkid: $clerkid
+      email: $email
+      username: $username
+      imageUrl: $imageUrl
+    }
+  )
+}

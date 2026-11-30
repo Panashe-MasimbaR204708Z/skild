@@ -51,8 +51,8 @@ function PostHogIdentity() {
       }
 
       posthog.identify(userId, {
-        email: user.primaryEmailAddress?.emailAddress,
-        name: user.fullName ?? undefined,
+        email: user?.primaryEmailAddress?.emailAddress,
+        name: user?.fullName ?? undefined,
       })
     } else if (previousUserId.current) {
       posthog.reset()
